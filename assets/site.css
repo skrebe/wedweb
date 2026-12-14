@@ -68,6 +68,10 @@ body{overflow-x:hidden}
   body.desk [style*="grid-template-columns"]{display:block!important}
   body.desk [style*="grid-template-columns"]>*+*{margin-top:22px}
   body.desk .row[style*="grid-template-columns"]>*+*{margin-top:6px}
+  body.desk .row[style*="grid-template-columns"]>span{display:block}
+  /* label + short note rows (Dalyviai 9, Application Guidelines PDF): keep the note on the right, wrap when long */
+  body.desk .row[style*="grid-template-columns:1fr auto"]{display:flex!important;flex-wrap:wrap;justify-content:space-between;align-items:baseline;column-gap:16px;row-gap:4px}
+  body.desk .row[style*="grid-template-columns:1fr auto"]>*+*{margin-top:0}
   body.desk .row .pic,body.desk .row>span:last-child:empty{display:none!important}
   body.desk [style*=" 48px"]{padding-left:20px!important;padding-right:20px!important}
   body.desk [style*="margin:0 48px"],body.desk [style*="margin:40px 48px"]{margin-left:20px!important;margin-right:20px!important}
