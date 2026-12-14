@@ -99,6 +99,32 @@ document.querySelectorAll('[data-filter]').forEach(function (chip, _, all) {
   });
 });
 
+// Events tabs (Current / Upcoming / Past): events.html#past shows only that group; no hash shows everything.
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll('a[data-when]:not(.row)'));
+  var items = [].slice.call(document.querySelectorAll('.row[data-when], p[data-when]'));
+  var empty = document.querySelector('[data-when-empty]');
+  if (!tabs.length || !items.length) return;
+  function show() {
+    var w = location.hash.slice(1), any = false;
+    if (['current', 'upcoming', 'past'].indexOf(w) < 0) w = '';
+    items.forEach(function (el) {
+      var on = !w || el.getAttribute('data-when') === w;
+      if (el.classList.contains('row')) el.classList.toggle('filtered-out', !on); else el.hidden = !on;
+      if (on && el.classList.contains('row')) any = true;
+    });
+    if (empty) empty.hidden = !w || any;
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('data-when') === w;
+      t.style.color = on ? '#141210' : '#6B6660';
+      t.style.textDecoration = on ? 'underline' : '';
+      t.style.textUnderlineOffset = '5px';
+      if (on) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
+    });
+  }
+  addEventListener('hashchange', show); show();
+})();
+
 // Easter egg: on about one page in three, one comma in the body text turns into a small black cat when tapped.
 // Which page and which comma follow from the page address, so a found cat is still there next time.
 (function () {
