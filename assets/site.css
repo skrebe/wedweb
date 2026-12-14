@@ -129,15 +129,6 @@ body{overflow-x:hidden}
   .floor-pieces .c-R{font-size:230px!important}
 }
 
-/* Instagram follow line at the top of every footer */
-.ig-follow{display:flex;align-items:baseline;gap:24px;padding:22px 48px;border-bottom:1px solid #141210;text-decoration:none;color:#141210}
-.ig-k{font-size:16px;letter-spacing:.08em;text-transform:uppercase;min-width:160px}
-.ig-h{font-size:44px;line-height:1;font-style:italic;letter-spacing:-.02em}
-.ig-a{margin-left:auto;font-size:36px;line-height:1;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
-.ig-follow:hover .ig-h{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:8px}
-.ig-follow:hover .ig-a{transform:translate(4px,-4px)}
-@media (max-width:900px){.ig-follow{padding:18px 20px;gap:12px;flex-wrap:wrap}.ig-k{min-width:0;width:100%;font-size:13px}.ig-h{font-size:30px}.ig-a{font-size:26px}}
-
 /* Video: click-to-load Vimeo, ink-on-paper frame */
 .vid{padding:56px 48px 64px;border-top:1px solid #141210}
 .vid-k{margin:0 0 20px;font-size:16px;letter-spacing:.08em;text-transform:uppercase}
