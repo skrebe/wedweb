@@ -125,12 +125,13 @@ document.querySelectorAll('[data-filter]').forEach(function (chip, _, all) {
   addEventListener('hashchange', show); show();
 })();
 
-// Easter egg: on about one page in three, one comma in the body text turns into a small black cat when tapped.
-// Which page and which comma follow from the page address, so a found cat is still there next time.
+// Easter egg: on about one Lithuanian page in four, one comma in the body text turns into a small black cat when tapped.
+// Which page and which comma follow from the file name, so a found cat is still there next time, on any host.
 (function () {
-  var path = location.pathname.replace(/\/index\.html$/, '/'), h = 2166136261;
-  for (var i = 0; i < path.length; i++) { h ^= path.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
-  if (h % 3) return;
+  if (document.documentElement.lang !== 'lt') return;
+  var file = location.pathname.split('/').pop() || 'index.html', h = 2166136261;
+  for (var i = 0; i < file.length; i++) { h ^= file.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  if (h % 4) return;
   var spots = [];
   document.querySelectorAll('.root p').forEach(function (p) {
     if (p.closest('header, footer, nav, a, .c, .collage')) return;
