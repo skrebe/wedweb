@@ -98,3 +98,33 @@ document.querySelectorAll('[data-filter]').forEach(function (chip, _, all) {
     if (empty) empty.hidden = shown > 0;
   });
 });
+
+// Easter egg: on about one page in three, one comma in the body text turns into a small black cat when tapped.
+// Which page and which comma follow from the page address, so a found cat is still there next time.
+(function () {
+  var path = location.pathname.replace(/\/index\.html$/, '/'), h = 2166136261;
+  for (var i = 0; i < path.length; i++) { h ^= path.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  if (h % 3) return;
+  var spots = [];
+  document.querySelectorAll('.root p').forEach(function (p) {
+    if (p.closest('header, footer, nav, a, .c, .collage')) return;
+    var w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) {
+      if (n.parentNode.closest('a, button')) continue;
+      var re = /,(?=\s)/g, m;
+      while ((m = re.exec(n.data))) spots.push([n, m.index]);
+    }
+  });
+  if (!spots.length) return;
+  var pick = spots[(h >>> 8) % spots.length], node = pick[0].splitText(pick[1]);
+  node.splitText(1);
+  var kc = document.createElement('span');
+  kc.className = 'kc';
+  kc.innerHTML = '<span class="kc-t">,</span><svg viewBox="0 0 20 26" aria-hidden="true" focusable="false"><g fill="#141210">' +
+    '<path class="kc-tail" d="M13 24.4c4.6.4 6.6-2.6 5.8-5.9-.4-1.6-1.9-2.2-2.7-1.2" fill="none" stroke="#141210" stroke-width="1.7" stroke-linecap="round"/>' +
+    '<path d="M6.2 12.4C3.6 14.4 3 18.4 3.4 21.4c.3 2.5 1.1 3.6 2.1 3.6h7c1 0 1.8-1.1 2.1-3.6.4-3-.2-7-2.8-9z"/>' +
+    '<ellipse cx="9" cy="9.6" rx="4.7" ry="4.2"/><path d="M4.6 8.4 4.8 2.4l3.6 3.2zM13.4 8.4l-.2-6-3.6 3.2z"/></g>' +
+    '<g class="kc-eyes" fill="#E9D86A"><ellipse cx="7.2" cy="9.7" rx=".8" ry="1.05"/><ellipse cx="10.8" cy="9.7" rx=".8" ry="1.05"/></g></svg>';
+  node.replaceWith(kc);
+  kc.addEventListener('click', function () { kc.classList.toggle('on'); });
+})();

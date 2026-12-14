@@ -155,3 +155,19 @@ body{overflow-x:hidden}
 /* let sticky side columns work: clip instead of hidden on the page root */
 .root{overflow:clip!important}
 .row.filtered-out,body.desk .row.filtered-out{display:none!important}
+
+/* easter egg: on a few pages one comma in the body text is a cat (site.js) */
+.kc{position:relative;display:inline-block;-webkit-tap-highlight-color:transparent;cursor:text}
+.kc::before{content:"";position:absolute;inset:-.45em -.3em}
+.kc svg{display:none;width:.58em;height:.76em;margin:0 -.1em 0 -.02em;vertical-align:-.08em;overflow:visible}
+.kc.on .kc-t{position:absolute;opacity:0}
+.kc.on svg{display:inline-block}
+.kc-tail{transform-origin:13px 24px}
+@media (prefers-reduced-motion:no-preference){
+  .kc.on svg{animation:kc-pop .45s cubic-bezier(.3,1.6,.5,1) both;transform-origin:50% 100%}
+  .kc.on .kc-tail{animation:kc-flick 3.2s ease-in-out .5s infinite}
+  .kc.on .kc-eyes{animation:kc-blink 4s steps(1) 1.2s infinite}
+}
+@keyframes kc-pop{from{transform:scale(.2) translateY(30%)}to{transform:none}}
+@keyframes kc-flick{0%,70%,100%{transform:rotate(0)}80%{transform:rotate(-14deg)}90%{transform:rotate(6deg)}}
+@keyframes kc-blink{0%,94%{opacity:1}95%,100%{opacity:0}}
