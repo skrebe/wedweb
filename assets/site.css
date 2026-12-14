@@ -180,3 +180,120 @@ body{overflow-x:hidden}
 .post-body .post-vid{margin:32px 0}
 .post-body iframe.post-yt{display:block;width:100%;aspect-ratio:16/9;border:0;margin:32px 0}
 .post-body a.u{text-decoration:underline;text-underline-offset:4px}
+
+/* ---------- Alternative education (2026-12-14): the page was one 10,000px text column.
+   Key facts up front, real 2025 final-event photos as breaks, principles on a grey band,
+   participants as a roll call + bio grid, faculty grid, timeline laid out by month. ---------- */
+.aep-facts{display:flex;margin:0 48px;border-top:2px solid #141210;border-bottom:1px solid #141210}
+.aep-fact{flex:1 1 auto;display:flex;flex-direction:column;gap:12px;padding:24px 24px 28px;border-left:1px solid #141210}
+.aep-fact:first-child{border-left:0;padding-left:0}
+.aep-fact b{font-weight:400;white-space:nowrap;font-size:clamp(48px,5.4vw,84px);line-height:.92;letter-spacing:-0.035em}
+.aep-fact span{font-size:16px;line-height:1.4;color:#6B6660;max-width:22ch}
+
+.aep-strip{position:relative;margin:72px 0 0;padding:28px 0 0;overflow:hidden}
+.aep-strip-row{display:flex;width:106%;margin-left:-3%;height:clamp(220px,24vw,360px);border-top:2px solid #141210;border-bottom:2px solid #141210;transform:rotate(-1.2deg);background:#141210}
+.aep-strip-row img{flex:1;min-width:0;height:100%;object-fit:cover;border-left:2px solid #141210;filter:grayscale(1) contrast(1.2);transition:filter .5s ease}
+.aep-strip-row img:first-child{border-left:0}
+.aep-strip-row img:nth-child(3){flex:1.5;filter:none}
+.aep-strip-row img:hover{filter:none}
+.aep-strip .aep-strip-comma{left:58%;top:-6%;font-size:clamp(300px,34vw,560px);z-index:2}
+.aep-strip figcaption{position:relative;z-index:3;margin:22px 48px 0}
+.aep-strip + .aep-people,.aep-strip + section{margin-top:0}
+
+.aep-tenets{background:#E6E4DF;border-top:1px solid #141210;border-bottom:1px solid #141210;padding:64px 48px 56px}
+.aep-tenets-lead{margin:0 0 40px;max-width:900px;font-size:26px;line-height:1.35}
+.aep-tenets-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.aep-tenet{padding:0 32px;border-left:1px solid #141210}
+.aep-tenet:first-child{padding-left:0;border-left:0}
+.aep-tenet-n{display:block;font-size:150px;line-height:.75;color:transparent;-webkit-text-stroke:1.5px #141210;margin:0 0 22px}
+.aep-tenet h3{margin:0 0 14px;font-size:34px;line-height:1.1;font-weight:400;font-style:italic;letter-spacing:-0.01em}
+.aep-tenet p{margin:0;font-size:18px;line-height:1.55}
+.aep-tenets-after{margin:48px 0 0;padding-top:24px;border-top:1px solid #141210;max-width:900px;font-size:22px;line-height:1.4}
+
+.aep-edition{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px;padding:96px 48px 40px}
+.aep-edition h2{grid-column:span 5;margin:0;font-size:52px;line-height:1.02;font-weight:400;letter-spacing:-0.02em;align-self:start;position:sticky;top:24px}
+.aep-edition>div{grid-column:7 / -1}
+.aep-edition p{margin:0 0 18px;font-size:20px;line-height:1.6}
+.aep-edition p:first-child{font-size:28px;line-height:1.3;letter-spacing:-0.01em;margin-bottom:28px}
+
+.aep-people,.aep-time{padding:72px 48px 24px;scroll-margin-top:12px}
+.aep-h2{display:flex;align-items:flex-start;gap:14px;margin:0 0 28px;padding-top:24px;border-top:2px solid #141210;font-size:72px;line-height:1;font-weight:400;letter-spacing:-0.025em}
+.aep-count{font-size:22px;line-height:1;font-style:normal;padding-top:6px;color:#6B6660}
+.aep-roll-lead{margin:0 0 8px}
+.aep-roll{margin:0 0 64px;max-width:1300px;font-size:clamp(30px,3.6vw,54px);line-height:1.12;letter-spacing:-0.02em}
+.aep-roll a{white-space:nowrap}
+.aep-roll a:hover{font-style:italic}
+.aep-roll .mark{font-size:1.05em;margin-left:.02em}
+.aep-and{font-style:italic;color:#6B6660}
+.aep-people-lead{margin:0 0 48px;max-width:860px;font-size:20px;line-height:1.6}
+.aep-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 40px}
+.aep-person{border-top:1px solid #141210;padding-top:16px;scroll-margin-top:24px}
+.aep-person:target{background:#E6E4DF;box-shadow:0 0 0 16px #E6E4DF}
+.aep-num{display:block;margin-bottom:10px}
+.aep-person h3{margin:0 0 12px;font-size:30px;line-height:1.1;font-weight:400;letter-spacing:-0.01em}
+.aep-person p{margin:0 0 12px;font-size:17px;line-height:1.55}
+.aep-person .aep-role{margin:-6px 0 12px;font-size:15px}
+
+.aep-months{list-style:none;margin:56px 0 32px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,1.35fr);border-top:2px solid #141210}
+.aep-month{position:relative;padding:28px 20px 28px 0;border-left:1px solid #141210;padding-left:20px}
+.aep-month:first-child{border-left:0;padding-left:0}
+.aep-month h3{margin:0 0 18px;font-size:30px;line-height:1.05;font-weight:400;font-style:italic}
+.aep-month ul{list-style:none;margin:0;padding:0}
+.aep-month li{padding:10px 0;border-top:1px solid #141210;font-size:17px;line-height:1.4}
+.aep-month time{display:block;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#6B6660;margin-bottom:2px}
+.aep-month-empty li{color:#6B6660}
+.aep-month-final{background:#141210;color:#F7F6F2;padding-right:20px}
+.aep-month-final li{border-top-color:#F7F6F2;font-size:30px;line-height:1.1;letter-spacing:-0.01em;hyphens:auto}
+.aep-month-final time{color:#B9B5AE}
+.aep-funding{margin:0 0 40px;max-width:860px}
+
+@media (max-width:900px){
+  .aep-facts{margin:0 20px;display:grid;grid-template-columns:1fr 1fr}
+  .aep-fact,.aep-fact:first-child{padding:18px 12px 20px 0;border-left:0;border-top:1px solid #141210}
+  .aep-fact:nth-child(-n+2){border-top:0}
+  .aep-fact:nth-child(even){padding-left:14px;border-left:1px solid #141210}
+  .aep-fact:last-child:nth-child(odd){grid-column:1 / -1}
+  .aep-fact b{font-size:44px;white-space:normal}
+  .aep-fact span{font-size:15px}
+  .aep-strip{margin-top:44px;padding-top:16px}
+  .aep-strip-row{height:44vw}
+  .aep-strip-row img:nth-child(n+4){display:none}
+  .aep-strip .aep-strip-comma{font-size:min(80vw,380px);left:52%}
+  .aep-strip figcaption{margin:16px 20px 0}
+  .aep-tenets{padding:40px 20px 36px}
+  .aep-tenets-lead{font-size:20px;margin-bottom:24px}
+  .aep-tenets-row{display:block}
+  .aep-tenet,.aep-tenet:first-child{padding:20px 0 24px;border-left:0;border-top:1px solid #141210;display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:14px}
+  .aep-tenet-n{grid-row:1 / span 2;font-size:84px;margin:0}
+  .aep-tenet h3{font-size:25px;margin-bottom:8px}
+  .aep-tenet p{font-size:16px}
+  .aep-tenets-after{margin-top:12px;font-size:18px}
+  .aep-edition{display:block;padding:52px 20px 16px}
+  .aep-edition h2{position:static;font-size:32px;margin-bottom:24px}
+  .aep-edition p{font-size:17px}
+  .aep-edition p:first-child{font-size:21px}
+  .aep-people,.aep-time{padding:44px 20px 16px}
+  .aep-h2{font-size:42px;padding-top:16px;margin-bottom:20px}
+  .aep-count{font-size:17px;padding-top:4px}
+  .aep-roll{font-size:27px;margin-bottom:40px}
+  .aep-people-lead{font-size:17px;margin-bottom:32px}
+  .aep-grid{display:block}
+  .aep-person{margin-bottom:36px}
+  .aep-person h3{font-size:25px}
+  .aep-person p{font-size:16px}
+  .aep-months{display:block;margin-top:24px;border-top:0}
+  .aep-month,.aep-month:first-child{padding:20px 0 12px;border-left:0;border-top:2px solid #141210}
+  .aep-month-final{padding:20px 16px 12px!important}
+  .aep-month h3{font-size:25px;margin-bottom:10px}
+  .aep-month-empty{display:none}
+  .aep-month-final li{font-size:24px}
+}
+/* Alternative education bios: folded to five lines on phones, Read more opens one (site.js) */
+.aep-more{display:none}
+@media (max-width:900px){
+  .aep-person:not(.open) .aep-bio{max-height:calc(16px * 1.55 * 5);overflow:hidden;
+    -webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+  .aep-more{display:inline-flex;align-items:center;min-height:40px;margin:2px 0 0;padding:0;font:inherit;font-family:"RupertU","Fraunces",serif;
+    font-size:16px;color:#141210;background:none;border:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+  .aep-person{margin-bottom:28px}
+}

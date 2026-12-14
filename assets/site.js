@@ -155,3 +155,31 @@ document.querySelectorAll('[data-filter]').forEach(function (chip, _, all) {
   node.replaceWith(kc);
   kc.addEventListener('click', function () { kc.classList.toggle('on'); });
 })();
+
+// Alternative education: on phones each bio folds to a few lines with a Read more toggle (desktop hides the button).
+// A bio opens by itself when its name is picked in the roll call (#p-…).
+(function () {
+  var bios = document.querySelectorAll('.aep-bio');
+  if (!bios.length) return;
+  var lt = document.documentElement.lang === 'lt';
+  var more = lt ? 'Skaityti daugiau' : 'Read more', less = lt ? 'Suskleisti' : 'Show less';
+  [].forEach.call(bios, function (bio, i) {
+    var person = bio.closest('.aep-person');
+    bio.id = bio.id || 'aep-bio-' + i;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'aep-more'; b.textContent = more;
+    b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', bio.id);
+    b.addEventListener('click', function () {
+      var open = person.classList.toggle('open');
+      b.textContent = open ? less : more; b.setAttribute('aria-expanded', String(open));
+      if (!open && person.getBoundingClientRect().top < 0) person.scrollIntoView();
+    });
+    bio.after(b);
+  });
+  function openTarget() {
+    var t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    var b = t && t.classList.contains('aep-person') && !t.classList.contains('open') && t.querySelector('.aep-more');
+    if (b) b.click();
+  }
+  addEventListener('hashchange', openTarget); openTarget();
+})();
