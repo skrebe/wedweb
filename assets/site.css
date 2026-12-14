@@ -297,3 +297,17 @@ body{overflow-x:hidden}
     font-size:16px;color:#141210;background:none;border:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
   .aep-person{margin-bottom:28px}
 }
+/* Alternative education, as on the design board (2026-12-14): on phones the section menu sits above the intro text;
+   on laptops below 1200px the month timeline goes to three columns (Sep–Nov, Dec–Feb) instead of six cramped ones */
+@media (max-width:900px){
+  body.desk section:has(+ .aep-tenets){display:flex!important;flex-direction:column}
+  body.desk section:has(+ .aep-tenets)>[style*="grid-column:9 / -1"]{order:-1;margin:0 0 28px!important}
+  body.desk section:has(+ .aep-tenets)>[style*="grid-column:9 / -1"]+*{margin-top:0!important}
+}
+@media (min-width:901px) and (max-width:1200px){
+  .aep-months{grid-template-columns:repeat(3,minmax(0,1fr));border-top:0}
+  .aep-month{border-top:2px solid #141210}
+  .aep-month:nth-child(3n+1){border-left:0;padding-left:0}
+  .aep-month-final{padding-left:20px!important}
+  .aep-month-final li{font-size:28px}
+}
