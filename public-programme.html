@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Viešoji programa · Rupert,</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F6F2}
+a{color:inherit;text-decoration:none}
+.mark{font-family:"Times New Roman",Times,serif;font-weight:700;font-style:normal}
+.sm{font-size:15px;line-height:1.45;color:#6B6660}
+.tiles{position:absolute;left:50%;top:50%;width:3200px;height:3200px;margin:-1600px 0 0 -1600px;background:conic-gradient(#E4E2DC 0 25%,#F6F5F1 0 50%,#E4E2DC 0 75%,#F6F5F1 0) 0 0/110px 110px;transform:rotate(45deg)}
+.speck{position:absolute;inset:0;background-image:radial-gradient(#8E8B85 1px,transparent 1.6px),radial-gradient(#B9B5AE 1.3px,transparent 1.9px),radial-gradient(#5F5C58 .8px,transparent 1.3px);background-size:13px 17px,23px 19px,31px 29px;background-position:0 0,7px 5px,11px 13px;opacity:.5}
+.stripe{position:absolute;top:0;bottom:0;background:#CFCCC6}
+.stripe::after{content:"";position:absolute;inset:0;background-image:radial-gradient(#6F6C68 1px,transparent 1.6px),radial-gradient(#F4F3EF 1.2px,transparent 1.8px);background-size:11px 13px,17px 15px;opacity:.7}
+.row{position:relative}
+.row .pic{opacity:0;transition:opacity .7s ease}
+.row:hover .pic{opacity:1}
+.row:hover .lead{font-style:italic}
+@media (prefers-reduced-motion:no-preference){
+.nod{animation:sway 9s cubic-bezier(.45,0,.25,1) infinite;transform-origin:40% 20%}
+@keyframes sway{0%,100%{transform:rotate(0)}30%{transform:rotate(-4deg)}55%{transform:rotate(1.5deg)}75%{transform:rotate(-.5deg)}}
+.big .l{display:inline-block;animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both}
+.big .l:nth-child(2){animation-delay:.06s}.big .l:nth-child(3){animation-delay:.12s}.big .l:nth-child(4){animation-delay:.18s}.big .l:nth-child(5){animation-delay:.24s}.big .l:nth-child(6){animation-delay:.30s}
+@keyframes rise{from{opacity:0;transform:translateY(.12em)}}
+.big .cm{display:inline-block;transform-origin:45% 25%;animation:drop 1.6s linear(0,.18 6%,.62 14%,1.04 24%,1.12 30%,1.02 40%,.97 50%,1.01 64%,1) .55s both,sway 9s cubic-bezier(.45,0,.25,1) 2.4s infinite}
+@keyframes drop{from{opacity:0;transform:translateY(-.5em) rotate(-18deg)}to{opacity:1;transform:none}}
+.after{animation:fade 1.4s ease .9s both}@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+.reveal{animation:fade linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+@supports (animation-timeline:scroll()){.big{transform-origin:0 0;animation:dock linear both;animation-timeline:scroll();animation-range:0 420px}@keyframes dock{to{transform:scale(.12);opacity:0}}}
+}
+</style>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-menu="Meniu" class="desk lt ">
+<div class="root" style="font-family:'RupertU','Fraunces',serif;color:#141210;background:#F7F6F2;overflow:hidden;">
+<header style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:16px;padding:26px 48px">
+<a href="index.html" class="mark" style="font-size:30px;line-height:1">Rupert<span class="nod" style="display:inline-block">,</span></a>
+<nav aria-label="Pagrindinis meniu" style="display:flex;flex-wrap:wrap;gap:26px;font-size:18px"><a href="public-programme.html" style="text-decoration:underline;text-underline-offset:6px">Viešoji programa</a><a href="alternative-education.html">Alternatyvi edukacija</a><a href="residencies.html">Rezidencijos</a><a href="sustainable-institution.html">Projektai</a><a href="about-us.html">Apie mus</a><a href="contact.html">Kontaktai</a><a href="search.html" style="color:#6B6660">Paieška</a><a href="en/public-programme.html" style="color:#6B6660">EN</a></nav>
+</header>
+<section style="padding:64px 48px 56px">
+<h1 style="margin:0;max-width:1300px;font-size:104px;line-height:.98;font-weight:400;letter-spacing:-0.03em">Viešoji programa</h1>
+</section>
+<section style="padding:0 48px 64px"><p style="margin:0;max-width:1100px;font-size:36px;line-height:1.25;letter-spacing:-0.01em">Rupert organizuojamos viešosios programos tikslas – kurti diskusijų, mokymosi ir šiuolaikinio meno idėjų sklaidos terpę, skirtą plačiajai publikai. Programa apima pokalbius, parodas, performansus, kūrybines dirbtuves, video darbų peržiūras bei kitas formas.</p></section>
+<section style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px;padding:40px 48px 96px">
+<div style="grid-column:span 7"><p style="margin:0 0 18px;font-size:20px;line-height:1.6">Siekiant atskleisti įvairialypį požiūrį į nagrinėjamas temas, programos dalyviais pasirenkami įvairiausių sričių specialistai iš Lietuvos ir užsienio.</p><p style="margin:0 0 18px;font-size:20px;line-height:1.6">Programa paremta tęstiniu ir atviru mokymosi procesu bei vystoma bendradarbiaujant su rezidencijų ir alternatyvios edukacijos programų dalyviais.</p><p style="margin:0 0 18px;font-size:20px;line-height:1.6">Viešąją programą kasmet papildo garso meno renginiai, kuriuose pristatomi progresyvūs Lietuvos ir užsienio garso menininkai, naujos šios meno srities kryptys.</p></div>
+<div style="grid-column:9 / -1"><a href="events.html" class="row" style="display:grid;grid-template-columns:1fr auto;gap:24px;align-items:baseline;padding:20px 0;border-top:1px solid #141210"><span class="lead" style="font-size:44px;line-height:1.1">Renginiai</span><span class="sm">Dabartiniai · Būsimi · Įvykę</span></a><a href="https://rupert.lt/lt/category/renginiai/dabartiniai-renginiai/" class="row" style="display:grid;grid-template-columns:1fr auto;gap:24px;align-items:baseline;padding:20px 0;border-top:1px solid #141210"><span class="lead" style="font-size:44px;line-height:1.1">Parodos</span><span class="sm">Dabartiniai · Būsimi · Įvykę</span></a><div style="border-top:1px solid #141210"></div></div>
+</section>
+<section style="padding:0 0 96px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;padding:0 48px 8px"><h2 style="margin:0;font-size:56px;font-weight:400;letter-spacing:-0.02em">Renginiai</h2><span style="display:flex;gap:24px;font-size:18px"><a href="https://rupert.lt/lt/category/renginiai/dabartiniai-renginiai/" style="color:#6B6660">Dabartiniai</a><a href="https://rupert.lt/lt/category/renginiai/busimi-renginiai/" style="text-decoration:underline;text-underline-offset:6px">Būsimi</a><a href="https://rupert.lt/lt/category/renginiai/ivyke-renginiai/" style="color:#6B6660">Įvykę</a></span></div>
+<p class="sm" style="margin:0;padding:40px 48px 10px">Būsimi</p><a href="lineage-ii.html" class="row" style="display:grid;grid-template-columns:230px 1fr 280px 150px;gap:32px;align-items:start;padding:26px 48px;border-top:1px solid #141210">
+<span style="font-size:19px;line-height:1.35;padding-top:8px">Gruodžio 15 d. 18 val.</span>
+<span class="lead" style="font-size:40px;line-height:1.08;letter-spacing:-0.015em">Lineage II: Marge Monko instaliacija ir Mila Panić performansas</span>
+<span class="sm" style="padding-top:6px">Instaliacija „Rupert“ lange</span>
+<img class="pic" src="https://rupert.lt/wp-content/uploads/2026/12/WSK111-scaled.jpg" alt="" loading="lazy" style="display:block;width:150px;height:100px;background:#E6E4DF;object-fit:cover">
+</a><p class="sm" style="margin:0;padding:40px 48px 10px">Įvykę</p><a href="https://rupert.lt/lt/katazyna-jankovska-paskaita-zaidimai-su-suvokimu-jusliniai-eksperimentai-mene-ir-medijose/" class="row" style="display:grid;grid-template-columns:230px 1fr 280px 150px;gap:32px;align-items:start;padding:26px 48px;border-top:1px solid #141210;color:#6B6660">
+<span style="font-size:19px;line-height:1.35;padding-top:8px">Lapkričio 24 d., 19:00 val.</span>
+<span class="lead" style="font-size:40px;line-height:1.08;letter-spacing:-0.015em">Katažyna Jankovska. Paskaita „Žaidimai su suvokimu: jusliniai eksperimentai mene ir medijose“</span>
+<span class="sm" style="padding-top:6px">Kalba: anglų</span>
+<img class="pic" src="https://rupert.lt/wp-content/uploads/2026/11/fb-scaled.jpg" alt="" loading="lazy" style="display:block;width:150px;height:100px;background:#E6E4DF;object-fit:cover">
+</a><a href="https://rupert.lt/lt/raimundas-malasauskas-solo-visada-suzinau-paskutinis/" class="row" style="display:grid;grid-template-columns:230px 1fr 280px 150px;gap:32px;align-items:start;padding:26px 48px;border-top:1px solid #141210;color:#6B6660">
+<span style="font-size:19px;line-height:1.35;padding-top:8px">Lapkričio 13 d. 18 val.</span>
+<span class="lead" style="font-size:40px;line-height:1.08;letter-spacing:-0.015em">Raimundas Malašauskas: Solo (visada sužinau paskutinis)</span>
+<span class="sm" style="padding-top:6px">Giminystė</span>
+<img class="pic" src="https://rupert.lt/wp-content/uploads/2026/11/Rupert_Lineage_Lineages_RM_FB-scaled.jpg" alt="" loading="lazy" style="display:block;width:150px;height:100px;background:#E6E4DF;object-fit:cover">
+</a><div style="border-top:1px solid #141210;margin:0 48px"></div>
+</section><section class="floor-c" style="position:relative;overflow:hidden;min-height:220px;padding:0;margin-top:40px"><div class="tiles" aria-hidden="true"></div><div class="speck" aria-hidden="true"></div><div class="stripe" aria-hidden="true" style="left:58%;width:120px"></div><div class="floor-pieces" aria-hidden="true"><div class="c c-comma" style="left:16%;top:-55%;font-size:314px;--r:-26deg;background-image:url(https://rupert.lt/wp-content/uploads/2026/12/WSK111-scaled.jpg)" data-speed="0.2" aria-hidden="true">,</div><div class="c c-comma" style="left:59%;top:-30%;font-size:304px;--r:-25deg;background-image:url(https://rupert.lt/wp-content/uploads/2026/11/VMKKN-44-2-scaled.jpg)" data-speed="-0.25" aria-hidden="true">,</div><div class="c c-ink" style="left:60%;top:2%;width:18%;height:87%;clip-path:polygon(86.5% 50.0%,96.5% 63.6%,79.8% 69.1%,73.9% 77.6%,67.4% 88.2%,58.7% 110.7%,43.5% 95.0%,34.3% 84.5%,20.2% 84.3%,12.1% 74.4%,9.6% 61.9%,6.8% 50.0%,9.8% 38.2%,18.4% 29.7%,23.9% 19.9%,30.4% 7.0%,44.5% 11.6%,56.0% 8.4%,68.0% 10.6%,79.7% 15.7%,88.8% 25.1%,93.3% 37.3%);background-image:url(https://rupert.lt/wp-content/uploads/2026/11/3_AVA08455_AndrejVasilenko_EDIT-scaled.jpg)" data-speed="0.3" aria-hidden="true"></div><div class="c c-photo" style="left:81%;top:31%;width:12%;height:58%;--r:3deg" data-speed="0.15" aria-hidden="true"><img src="https://rupert.lt/wp-content/uploads/2026/10/is-asm-archyvo-1.jpeg" alt="" loading="lazy" style="object-position:center"></div><b class="c c-R mark" aria-hidden="true" style="left:25%;top:-30%;font-size:340px;--r:-2deg" data-speed="-.15">R</b><div class="c c-scrib" style="left:39.4%;top:43.6%;font-size:51px;--r:60deg" data-speed="0.5" aria-hidden="true">,</div><div class="c c-scrib" style="left:40.5%;top:51.6%;font-size:37px;--r:-147deg" data-speed="0.3" aria-hidden="true">,</div><div class="c c-scrib" style="left:47.9%;top:45.1%;font-size:98px;--r:54deg" data-speed="0.5" aria-hidden="true">,</div><div class="c c-scrib" style="left:39.5%;top:54.1%;font-size:98px;--r:18deg" data-speed="-0.25" aria-hidden="true">,</div><div class="c c-scrib" style="left:48.7%;top:42.6%;font-size:120px;--r:52deg" data-speed="0.3" aria-hidden="true">,</div></div></section><footer style="border-top:1px solid #141210"><a class="ig-follow" href="https://www.instagram.com/rupert.vilnius/" target="_blank" rel="noopener"><span class="ig-k">Instagram</span><span class="ig-h">@rupert.vilnius</span><span class="ig-a" aria-hidden="true">↗</span></a>
+<div class="mark" aria-hidden="true" style="padding:56px 48px 24px;font-size:150px;line-height:.8;letter-spacing:-0.025em">Rupert<span class="nod" style="display:inline-block">,</span></div>
+<div style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;padding:24px 48px 56px;font-size:16px;line-height:1.6">
+<p style="grid-column:span 4;margin:0">Rupert meno, rezidencijų ir edukacijos centras<br>Mindaugo g. 15 Vilnius 03225 Lietuva<br>Kviečiame užeiti iš anksto susitarus, ir renginių metu<br><a href="mailto:info@rupert.lt">info@rupert.lt</a></p>
+<p style="grid-column:span 4;margin:0"><a href="https://landing.mailerlite.com/webforms/landing/j2z9h6" class="u">Prenumeruokite mūsų naujienlaiškį</a><br><a href="https://www.instagram.com/rupert.vilnius/" class="u">Instagram</a><br><a href="https://www.facebook.com/rupert.vilnius" class="u">Facebook</a><br><a href="https://journal.rupert.lt/" class="u">Rupert žurnalas</a><br><a href="https://journal.rupert.lt/open-studio-s02/" class="u">Rupert tinklalaidė</a><br><a href="support-us.html" class="u">Palaikyk Rupert</a><br><a href="venue-rental.html" class="u">Erdvių nuoma</a></p>
+<p style="grid-column:span 4;margin:0;color:#6B6660">„Rupert“ partneris – „INVL Šeimos biuras“.</p>
+</div>
+</footer>
+</div>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+/* Fraunces (Google Fonts) has no ū / Ū: the browser builds them from u + a loose macron that lands on the next letter.
+   Only these two letters come from Newsreader (SIL OFL), a close serif that has them. */
+@font-face{font-family:"RupertU";src:url(fonts/u-macron.woff2) format("woff2");font-style:normal;font-weight:200 800;unicode-range:U+016A-016B}
+@font-face{font-family:"RupertU";src:url(fonts/u-macron-italic.woff2) format("woff2");font-style:italic;font-weight:200 800;unicode-range:U+016A-016B}
+/* Rupert, — site layer on top of the Route E frames: responsive rules + collage blocks. */
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#F7F6F2;color:#141210}
+img{max-width:100%}
+.root{overflow:hidden;position:relative}
+.row img.pic{display:block}
+a:focus-visible{outline:2px solid #141210;outline-offset:3px}
+
+/* ---------- collage blocks: Rupert's own forms, deliberately off-pattern ---------- */
+.c{position:absolute;pointer-events:none;transform:translateY(var(--y,0px)) rotate(var(--r,0deg));will-change:transform}
+.c-comma{font-family:"Times New Roman",Times,serif;font-weight:700;line-height:.6;
+  color:transparent;-webkit-background-clip:text;background-clip:text;background-size:cover;background-position:center;
+  -webkit-text-stroke:3px #141210;filter:saturate(1.3) contrast(1.1)}
+.c-ink{background-size:cover;background-position:center;filter:grayscale(1) contrast(9) brightness(1.05);mix-blend-mode:multiply}
+.c-photo{overflow:hidden}
+.c-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.c-tiles{overflow:hidden;outline:1px solid #141210}
+.c-tiles .tiles,.c-tiles .speck,.c-tiles .stripe{position:absolute}
+.c-scrib{font-family:"Times New Roman",Times,serif;font-weight:700;line-height:.6;color:#141210}
+.c-R{font-size:inherit;color:transparent;-webkit-text-stroke:1.5px #141210;line-height:.75;position:absolute}
+
+.collage{position:relative;width:100%;height:max(100vh,720px);background:#E6E4DF;border-top:1px solid #141210;border-bottom:1px solid #141210;overflow:hidden;margin:0;isolation:isolate}
+.collage-close{height:max(70vh,520px);margin-top:40px}
+.c-panels{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.collage-close .c-panels{grid-template-columns:repeat(4,minmax(0,1fr))}
+.c-panel{position:relative;overflow:visible;border-right:1px solid #141210}
+.c-panel:last-child{border-right:0}
+.c-panel:nth-child(2){transform:translateY(-2%)}
+.c-panel:nth-child(3){transform:translate(1.5%,1%)}
+.c-panel:nth-child(4){transform:translateY(-1%) rotate(.6deg)}
+.c-lock{position:absolute;left:6%;top:4%;right:6%;z-index:4;display:flex;flex-wrap:wrap;align-items:baseline;gap:.2em 1em;
+  font-family:"RupertU","Fraunces",serif;font-size:clamp(22px,3.6vw,60px);line-height:.95;letter-spacing:-0.02em;color:#141210}
+.c-lock b{font-size:1.3em}
+.c-stutter{flex-basis:100%;font-family:"Times New Roman",Times,serif;font-weight:700;letter-spacing:.14em;font-size:.8em;padding-left:1.4em;
+  text-shadow:.16em .05em 0 rgba(20,18,16,.25),-.1em -.04em 0 rgba(20,18,16,.15)}
+.c-panel>.c-R{left:-8%;top:4%;font-size:clamp(240px,30vw,520px);z-index:1}
+.c-panel .c-comma,.c-panel .c-ink{z-index:2}
+.c-strip{left:-4%;width:108%;height:12%;display:flex;gap:0;z-index:3;outline:2px solid #141210}
+.c-strip img{flex:1;min-width:0;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.6)}
+.c-strip img:nth-child(2){filter:none;flex:.6}
+.c-wide{z-index:3;opacity:.92}
+.c-giant{left:-2%;bottom:-6%;z-index:5;font-size:31vw;line-height:.75;white-space:nowrap;color:#141210;mix-blend-mode:difference;letter-spacing:-0.03em}
+.c-giant{color:#F7F6F2}
+.c-giant span{display:inline-block;transform-origin:45% 25%;animation:sway 6s cubic-bezier(.45,0,.25,1) infinite}
+.c-giant-o{bottom:auto;top:-18%;font-size:44vw;color:transparent;-webkit-text-stroke:2px #141210;mix-blend-mode:normal;letter-spacing:.05em}
+@keyframes sway{0%,100%{transform:rotate(0)}30%{transform:rotate(-6deg)}55%{transform:rotate(2deg)}75%{transform:rotate(-.5deg)}}
+.root{overflow:visible}
+body{overflow-x:hidden}
+
+@media (prefers-reduced-motion:no-preference){
+  .c-scrib{animation:twitch 7s steps(3,jump-none) infinite}
+  .c-scrib:nth-child(odd){animation-duration:11s;animation-delay:-3s}
+  @keyframes twitch{0%,100%{rotate:0deg}33%{rotate:9deg}66%{rotate:-6deg}}
+  .c-ink{animation:breathe 9s ease-in-out infinite alternate}
+  @keyframes breathe{to{filter:grayscale(1) contrast(14) brightness(1.15)}}
+  .c-stutter{animation:stutter 5s steps(1) infinite}
+  @keyframes stutter{0%,86%,100%{transform:none}88%{transform:translate(.25em,-.05em)}92%{transform:translate(-.15em,.06em)}}
+}
+@media (prefers-reduced-motion:reduce){.c{transform:rotate(var(--r,0deg))!important}}
+
+
+/* ---------- EN desktop frames on phones ---------- */
+@media (max-width:900px){
+  body.desk [style*="grid-template-columns"]{display:block!important}
+  body.desk [style*="grid-template-columns"]>*+*{margin-top:22px}
+  body.desk .row[style*="grid-template-columns"]>*+*{margin-top:6px}
+  body.desk .row .pic,body.desk .row>span:last-child:empty{display:none!important}
+  body.desk [style*=" 48px"]{padding-left:20px!important;padding-right:20px!important}
+  body.desk [style*="margin:0 48px"],body.desk [style*="margin:40px 48px"]{margin-left:20px!important;margin-right:20px!important}
+  body.desk [style*="padding:40px;"],body.desk [style*="padding:48px;"],body.desk [style*="padding:36px 40px"]{padding:24px 20px!important}
+  body.desk header{padding:16px 20px!important}
+  body.desk header{position:relative;flex-wrap:nowrap!important;align-items:center!important}
+  body.desk header nav{display:none!important}
+  body.desk.nav-open header nav{display:flex!important;position:fixed;inset:0;z-index:60;background:#F7F6F2;flex-direction:column!important;gap:0!important;padding:72px 20px 20px;font-size:26px!important}
+  body.desk.nav-open header nav a{padding:12px 0;border-top:1px solid #141210}
+  .menu-btn{display:block!important}
+  body.desk [style*="font-size:270px"]{font-size:21.5vw!important}
+  body.desk [style*="font-size:150px"]{font-size:16vw!important}
+  body.desk [style*="font-size:104px"],body.desk [style*="font-size:96px"],body.desk [style*="font-size:88px"]{font-size:42px!important}
+  body.desk [style*="font-size:56px"]{font-size:32px!important}
+  body.desk [style*="font-size:44px"],body.desk [style*="font-size:40px"]{font-size:25px!important}
+  body.desk [style*="font-size:36px"],body.desk [style*="font-size:34px"]{font-size:22px!important}
+  body.desk [style*="font-size:30px"],body.desk [style*="font-size:28px"]{font-size:21px!important}
+  body.desk [style*="font-size:22px"],body.desk [style*="font-size:24px"],body.desk [style*="font-size:26px"]{font-size:19px!important}
+  body.desk [style*="font-size:20px"]{font-size:17px!important}
+  body.desk [style*="min-height:220px"]{min-height:120px!important}
+  body.desk .stripe{width:60px!important}
+  body.desk [style*="padding:96px"],body.desk [style*="padding:120px"]{padding-top:44px!important;padding-bottom:44px!important}
+  .collage{height:150vw}
+  .collage-close{height:110vw}
+  .c-panels,.collage-close .c-panels{grid-template-columns:1fr}
+  .c-panel:nth-child(n+2){display:none}
+  .c-panel .c-comma{font-size:min(140vw,620px)!important}
+  .c-giant{font-size:36vw}
+  }
+
+/* LT menu (phone frames show "Meniu") */
+.lt-menu{position:fixed;inset:0;z-index:50;background:#F7F6F2;padding:20px;display:none;font-family:"RupertU","Fraunces",serif}
+.lt-menu.open{display:block}
+.lt-menu a{display:block;font-size:30px;padding:12px 0;border-top:1px solid #141210}
+.lt-menu button{font:inherit;font-size:17px;background:none;border:0;padding:4px 0;margin-bottom:24px;cursor:pointer;color:#141210}
+
+/* Route E floor band carrying the collage pieces */
+.floor-c{min-height:260px!important}
+.floor-pieces{position:absolute;inset:0;pointer-events:none}
+.floor-pieces .c-R{font-size:340px}
+.floor-pieces .c-ink{opacity:.9}
+@media (max-width:900px){
+  .floor-c{min-height:170px!important}
+  .floor-pieces .c-comma{font-size:220px!important}
+  .floor-pieces .c-R{font-size:200px!important}
+  .floor-pieces .c-photo{display:none}
+}
+
+.menu-btn{display:none;margin-left:auto;font:inherit;font-family:"RupertU","Fraunces",serif;font-size:17px;background:none;border:0;padding:4px 0;cursor:pointer;color:#141210;position:relative;z-index:61}
+
+/* Laptop first screen (e.g. 14" MacBook, ~1512×790 viewport): smaller mark, shorter floor, programme visible before scrolling */
+@media (min-width:901px){
+  body.desk .big[style*="font-size:270px"]{font-size:clamp(110px,9.5vw,170px)!important}
+  body.desk section:has(> .big){padding:12px 48px 28px!important}
+  body.desk .after{margin-top:18px!important;font-size:24px!important}
+  body.desk header{padding-top:18px!important;padding-bottom:18px!important}
+  .floor-c{min-height:150px!important}
+  .floor-pieces .c-comma{font-size:min(var(--fs,999px),260px)!important}
+  .floor-pieces .c-R{font-size:230px!important}
+}
+
+/* Instagram follow line at the top of every footer */
+.ig-follow{display:flex;align-items:baseline;gap:24px;padding:22px 48px;border-bottom:1px solid #141210;text-decoration:none;color:#141210}
+.ig-k{font-size:16px;letter-spacing:.08em;text-transform:uppercase;min-width:160px}
+.ig-h{font-size:44px;line-height:1;font-style:italic;letter-spacing:-.02em}
+.ig-a{margin-left:auto;font-size:36px;line-height:1;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.ig-follow:hover .ig-h{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:8px}
+.ig-follow:hover .ig-a{transform:translate(4px,-4px)}
+@media (max-width:900px){.ig-follow{padding:18px 20px;gap:12px;flex-wrap:wrap}.ig-k{min-width:0;width:100%;font-size:13px}.ig-h{font-size:30px}.ig-a{font-size:26px}}
+
+/* Video: click-to-load Vimeo, ink-on-paper frame */
+.vid{padding:56px 48px 64px;border-top:1px solid #141210}
+.vid-k{margin:0 0 20px;font-size:16px;letter-spacing:.08em;text-transform:uppercase}
+.vid-f{margin:0;max-width:1100px}
+.vid-play{position:relative;display:block;width:100%;padding:0;border:1px solid #141210;background:#141210;cursor:pointer;overflow:hidden}
+.vid-play img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15);transition:filter .4s}
+.vid-play:hover img,.vid-play:focus-visible img{filter:none}
+.vid-btn{position:absolute;left:24px;bottom:24px;display:flex;align-items:baseline;gap:10px;padding:10px 18px 12px;background:#F7F6F2;color:#141210;font-size:24px;line-height:1}
+.vid-comma{font-family:"Times New Roman",Times,serif;font-weight:700;font-size:44px;line-height:.4;display:inline-block;transform-origin:40% 20%}
+@media (prefers-reduced-motion:no-preference){.vid-play:hover .vid-comma{animation:sway 1.6s ease-in-out infinite}}
+.vid-play iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid-f figcaption{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-top:14px;font-size:18px}
+@media (max-width:900px){.vid{padding:36px 20px 44px}.vid-btn{left:12px;bottom:12px;font-size:18px}.vid-f figcaption{font-size:16px}}
+
+/* let sticky side columns work: clip instead of hidden on the page root */
+.root{overflow:clip!important}
+.row.filtered-out,body.desk .row.filtered-out{display:none!important}
